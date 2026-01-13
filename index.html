@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FNZZ MARKET • PAYMENT</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at top, #00ff9c22, transparent 60%),
+        linear-gradient(180deg,#050505,#0a0a0a);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    padding:20px;
+}
+.container{
+    width:100%;
+    max-width:440px;
+    background:rgba(0,0,0,0.7);
+    border:1px solid #00ff9c55;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 0 35px #00ff9c22;
+}
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+.header h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:28px;
+    letter-spacing:2px;
+    color:#00ff9c;
+}
+.header p{
+    font-size:13px;
+    opacity:0.7;
+}
+
+.payment{
+    background:linear-gradient(145deg,#0b0b0b,#050505);
+    border:1px solid #00ff9c33;
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:14px;
+    transition:0.3s;
+}
+.payment:hover{
+    box-shadow:0 0 20px #00ff9c33;
+    transform:translateY(-2px);
+}
+.payment i{
+    font-size:26px;
+    color:#00ff9c;
+    margin-bottom:8px;
+}
+.payment h3{
+    font-size:17px;
+    margin-bottom:4px;
+}
+.payment p{
+    font-size:14px;
+    opacity:0.9;
+}
+.copy{
+    margin-top:8px;
+    font-size:13px;
+    color:#00ff9c;
+    cursor:pointer;
+}
+.copy i{
+    font-size:14px;
+}
+
+.note{
+    margin-top:22px;
+    padding:15px;
+    border-radius:12px;
+    background:rgba(255,0,0,0.08);
+    border:1px solid rgba(255,0,0,0.4);
+}
+.note h4{
+    color:#ff4d4d;
+    margin-bottom:6px;
+    font-size:15px;
+}
+.note p{
+    font-size:13px;
+    line-height:1.6;
+    opacity:0.95;
+}
+
+.contact{
+    margin-top:22px;
+}
+.contact a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px;
+    border-radius:12px;
+    background:#0b0b0b;
+    border:1px solid #00ff9c33;
+    color:#fff;
+    text-decoration:none;
+    margin-bottom:10px;
+    transition:0.3s;
+}
+.contact a:hover{
+    background:#00ff9c;
+    color:#000;
+}
+.contact i{
+    font-size:22px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:12px;
+    opacity:0.7;
+}
+.footer span{
+    color:#00ff9c;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>FNZZ MARKET</h1>
+        <p>Secure Payment Gateway</p>
+    </div>
+
+    <div class="payment">
+        <i class="fa-solid fa-wallet"></i>
+        <h3>GOPAY</h3>
+        <p>089643421122</p>
+        <p>A/N : <b>Febry Shanty</b></p>
+        <div class="copy" onclick="copyText('089643421122')">
+            <i class="fa-regular fa-copy"></i> Copy Number
+        </div>
+    </div>
+
+    <div class="payment">
+        <i class="fa-solid fa-money-bill-wave"></i>
+        <h3>DANA</h3>
+        <p>08971241237</p>
+        <p>A/N : <b>Belum prem!!</b></p>
+        <div class="copy" onclick="copyText('08971241237')">
+            <i class="fa-regular fa-copy"></i> Copy Number
+        </div>
+    </div>
+
+    <div class="payment">
+        <i class="fa-solid fa-building-columns"></i>
+        <h3>SEA BANK</h3>
+        <p>901434991311</p>
+        <p>A/N : <b>Febry Shanty</b></p>
+        <div class="copy" onclick="copyText('901434991311')">
+            <i class="fa-regular fa-copy"></i> Copy Number
+        </div>
+    </div>
+
+    <div class="payment">
+        <i class="fa-solid fa-qrcode"></i>
+        <h3>QRIS</h3>
+        <p>Minta Saja Ke Admin FNZZ</p>
+    </div>
+
+    <div class="note">
+        <h4><i class="fa-solid fa-triangle-exclamation"></i> NOTE PENTING</h4>
+        <p>
+        Mohon sertakan <b>bukti transfer</b> ke admin.<br>
+        Apabila <b>tidak ada bukti transfer</b>, maka transaksi akan
+        <b>dianggap tidak masuk</b>.
+        </p>
+    </div>
+
+    <div class="contact">
+        <a href="https://wa.me/6283846274850" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp Admin
+        </a>
+        <a href="https://t.me/Finzz767" target="_blank">
+            <i class="fa-brands fa-telegram"></i> Telegram Admin
+        </a>
+    </div>
+
+    <div class="footer">
+        Created By <span>Jarỳ07</span> © 2026
+    </div>
+
+</div>
+
+<script>
+function copyText(text){
+    navigator.clipboard.writeText(text);
+    alert("Nomor berhasil disalin!");
+}
+</script>
+
+</body>
+</html>

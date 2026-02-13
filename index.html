@@ -2,218 +2,302 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FNZZ MARKET • PAYMENT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Juragan Fnzz Payment</title>
 
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
-<!-- Font Awesome -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color: transparent;
 }
+
+html,body{
+  touch-action: manipulation;
+}
+
 body{
-    min-height:100vh;
-    background:
-        radial-gradient(circle at top, #00ff9c22, transparent 60%),
-        linear-gradient(180deg,#050505,#0a0a0a);
-    color:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-family:'Poppins',sans-serif;
-    padding:20px;
+  font-family:'Poppins',sans-serif;
+  background:#07070d;
+  color:white;
+  min-height:100vh;
+  padding-bottom:120px;
+  overflow-x:hidden;
+  position:relative;
 }
-.container{
-    width:100%;
-    max-width:440px;
-    background:rgba(0,0,0,0.7);
-    border:1px solid #00ff9c55;
-    border-radius:18px;
-    padding:25px;
-    box-shadow:0 0 35px #00ff9c22;
+
+body::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, rgba(0,150,255,0.9), transparent 60%);
+  filter:blur(150px);
+  top:-200px;
+  left:-200px;
+  animation:blueFire 6s infinite alternate ease-in-out;
+  z-index:0;
 }
+
+body::after{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, rgba(255,0,60,0.9), transparent 60%);
+  filter:blur(150px);
+  bottom:-200px;
+  right:-200px;
+  animation:redFire 7s infinite alternate ease-in-out;
+  z-index:0;
+}
+
+@keyframes blueFire{
+  0%{transform:translateY(0) scale(1);}
+  100%{transform:translateY(80px) scale(1.3);}
+}
+
+@keyframes redFire{
+  0%{transform:translateY(0) scale(1);}
+  100%{transform:translateY(-80px) scale(1.3);}
+}
+
 .header{
-    text-align:center;
-    margin-bottom:25px;
-}
-.header h1{
-    font-family:'Orbitron',sans-serif;
-    font-size:28px;
-    letter-spacing:2px;
-    color:#00ff9c;
-}
-.header p{
-    font-size:13px;
-    opacity:0.7;
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:25px 15px;
+  font-size:20px;
+  font-weight:600;
 }
 
-.payment{
-    background:linear-gradient(145deg,#0b0b0b,#050505);
-    border:1px solid #00ff9c33;
-    border-radius:14px;
-    padding:16px;
-    margin-bottom:14px;
-    transition:0.3s;
-}
-.payment:hover{
-    box-shadow:0 0 20px #00ff9c33;
-    transform:translateY(-2px);
-}
-.payment i{
-    font-size:26px;
-    color:#00ff9c;
-    margin-bottom:8px;
-}
-.payment h3{
-    font-size:17px;
-    margin-bottom:4px;
-}
-.payment p{
-    font-size:14px;
-    opacity:0.9;
-}
-.copy{
-    margin-top:8px;
-    font-size:13px;
-    color:#00ff9c;
-    cursor:pointer;
-}
-.copy i{
-    font-size:14px;
+.section{
+  display:none;
+  padding:15px;
+  position:relative;
+  z-index:1;
 }
 
-.note{
-    margin-top:22px;
-    padding:15px;
-    border-radius:12px;
-    background:rgba(255,0,0,0.08);
-    border:1px solid rgba(255,0,0,0.4);
-}
-.note h4{
-    color:#ff4d4d;
-    margin-bottom:6px;
-    font-size:15px;
-}
-.note p{
-    font-size:13px;
-    line-height:1.6;
-    opacity:0.95;
+.active{
+  display:block;
 }
 
-.contact{
-    margin-top:22px;
-}
-.contact a{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:13px;
-    border-radius:12px;
-    background:#0b0b0b;
-    border:1px solid #00ff9c33;
-    color:#fff;
-    text-decoration:none;
-    margin-bottom:10px;
-    transition:0.3s;
-}
-.contact a:hover{
-    background:#00ff9c;
-    color:#000;
-}
-.contact i{
-    font-size:22px;
+.card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(20px);
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:20px;
+  border:1px solid rgba(255,255,255,0.1);
 }
 
-.footer{
-    text-align:center;
-    margin-top:20px;
-    font-size:12px;
-    opacity:0.7;
+.card h3{
+  margin-bottom:8px;
 }
-.footer span{
-    color:#00ff9c;
+
+.copy-btn,.download-btn,.owner-btn{
+  margin-top:15px;
+  width:100%;
+  padding:16px;
+  font-size:15px;
+  border:none;
+  border-radius:15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(90deg,#ff003c,#0066ff);
+  color:white;
+  cursor:pointer;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.copy-btn:active,
+.download-btn:active,
+.owner-btn:active{
+  transform:scale(0.97);
+}
+
+.qris-img{
+  width:100%;
+  border-radius:15px;
+  margin-top:12px;
+}
+
+.note-small{
+  font-size:12px;
+  opacity:0.7;
+  margin-top:8px;
+}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:70px;
+  background:rgba(15,15,20,0.95);
+  backdrop-filter:blur(20px);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:2;
+}
+
+.nav-btn{
+  font-size:22px;
+  color:white;
+  width:70px;
+  height:70px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.nav-btn.active{
+  color:#00f2ff;
+  transform:scale(1.2);
 }
 </style>
 </head>
 <body>
 
-<div class="container">
+<div class="header">
+  Juragan Fnzz
+</div>
 
-    <div class="header">
-        <h1>FNZZ MARKET</h1>
-        <p>Secure Payment Gateway</p>
-    </div>
+<div id="payment" class="section active">
 
-    <div class="payment">
-        <i class="fa-solid fa-wallet"></i>
-        <h3>GOPAY</h3>
-        <p>089643421122</p>
-        <p>A/N : <b>Febry Shanty</b></p>
-        <div class="copy" onclick="copyText('089643421122')">
-            <i class="fa-regular fa-copy"></i> Copy Number
-        </div>
-    </div>
+  <div class="card">
+    <h3><i class="fa-solid fa-wallet"></i> GoPay</h3>
+    <p id="gopay">089643421122</p>
+    <p>A/N : Febry Shanty</p>
+    <div class="note-small">Pastikan nomor sesuai sebelum transfer</div>
+    <button class="copy-btn" onclick="copyText('gopay')">
+      <i class="fa-regular fa-copy"></i> Salin Nomor
+    </button>
+  </div>
 
-    <div class="payment">
-        <i class="fa-solid fa-money-bill-wave"></i>
-        <h3>DANA</h3>
-        <p>08971241237</p>
-        <p>A/N : <b>Belum prem!!</b></p>
-        <div class="copy" onclick="copyText('08971241237')">
-            <i class="fa-regular fa-copy"></i> Copy Number
-        </div>
-    </div>
+  <div class="card">
+    <h3><i class="fa-solid fa-money-bill-wave"></i> Dana</h3>
+    <p id="dana">08971241237</p>
+    <p>A/N : Belum Prem</p>
+    <div class="note-small">Periksa nama penerima sebelum kirim</div>
+    <button class="copy-btn" onclick="copyText('dana')">
+      <i class="fa-regular fa-copy"></i> Salin Nomor
+    </button>
+  </div>
 
-    <div class="payment">
-        <i class="fa-solid fa-building-columns"></i>
-        <h3>SEA BANK</h3>
-        <p>901434991311</p>
-        <p>A/N : <b>Febry Shanty</b></p>
-        <div class="copy" onclick="copyText('901434991311')">
-            <i class="fa-regular fa-copy"></i> Copy Number
-        </div>
-    </div>
-
-    <div class="payment">
-        <i class="fa-solid fa-qrcode"></i>
-        <h3>QRIS</h3>
-        <p>Minta Saja Ke Admin FNZZ</p>
-    </div>
-
-    <div class="note">
-        <h4><i class="fa-solid fa-triangle-exclamation"></i> NOTE PENTING</h4>
-        <p>
-        Mohon sertakan <b>bukti transfer</b> ke admin.<br>
-        Apabila <b>tidak ada bukti transfer</b>, maka transaksi akan
-        <b>dianggap tidak masuk</b>.
-        </p>
-    </div>
-
-    <div class="contact">
-        <a href="https://wa.me/6283846274850" target="_blank">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp Admin
-        </a>
-        <a href="https://t.me/Finzz767" target="_blank">
-            <i class="fa-brands fa-telegram"></i> Telegram Admin
-        </a>
-    </div>
-
-    <div class="footer">
-        Created By <span>Jarỳ07</span> © 2026
-    </div>
+  <div class="card">
+    <h3><i class="fa-solid fa-building-columns"></i> SeaBank</h3>
+    <p id="seabank">901434991311</p>
+    <p>A/N : Febry Shanty</p>
+    <div class="note-small">Transfer hanya ke rekening resmi</div>
+    <button class="copy-btn" onclick="copyText('seabank')">
+      <i class="fa-regular fa-copy"></i> Salin Nomor
+    </button>
+  </div>
 
 </div>
 
+<div id="qris" class="section">
+  <div class="card">
+    <h3><i class="fa-solid fa-qrcode"></i> QRIS</h3>
+    <img src="https://image2url.com/r2/default/images/1770998472320-c533dbd7-4e49-47d5-95d6-e523fa16d004.jpg"
+         id="qrisImg"
+         class="qris-img">
+    <div class="note-small">Scan dengan aplikasi yang mendukung QRIS</div>
+    <button class="download-btn" onclick="downloadQRIS()">
+      <i class="fa-solid fa-download"></i> Unduh QRIS
+    </button>
+  </div>
+</div>
+
+<div id="owner" class="section">
+  <div class="card">
+    <h3><i class="fa-solid fa-user"></i> Owner Contact</h3>
+
+    <a href="https://t.me/Finzz767" target="_blank" class="owner-btn">
+      <i class="fa-brands fa-telegram"></i> Telegram
+    </a>
+
+    <a href="https://wa.me/6289672470832" target="_blank" class="owner-btn">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+
+    <a href="https://whatsapp.com/channel/0029VbATPmUIXnlsJ71lJZ0N" target="_blank" class="owner-btn">
+      <i class="fa-solid fa-bullhorn"></i> Channel WhatsApp
+    </a>
+
+    <div class="note-small">
+      NOTE : HARAP PERHATIKAN BETUL BETUL DAN SCREENSHOT BUKTI TRANSFER DAN KIRIM KE ADMIN
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-btn active" onclick="showSection('payment',this)">
+    <i class="fa-solid fa-credit-card"></i>
+  </div>
+  <div class="nav-btn" onclick="showSection('qris',this)">
+    <i class="fa-solid fa-qrcode"></i>
+  </div>
+  <div class="nav-btn" onclick="showSection('owner',this)">
+    <i class="fa-solid fa-user"></i>
+  </div>
+</div>
+
 <script>
-function copyText(text){
-    navigator.clipboard.writeText(text);
-    alert("Nomor berhasil disalin!");
+function showSection(id,el){
+  document.querySelectorAll('.section').forEach(sec=>sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(btn=>btn.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function copyText(id){
+  const text = document.getElementById(id).innerText;
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  document.execCommand("copy");
+  document.body.removeChild(textarea);
+  showToast("Nomor berhasil disalin ✔");
+}
+
+function downloadQRIS(){
+  const img=document.getElementById("qrisImg").src;
+  const link=document.createElement("a");
+  link.href=img;
+  link.download="QRIS_Juragan_Fnzz.jpg";
+  link.click();
+}
+
+function showToast(message){
+  const toast=document.createElement("div");
+  toast.innerText=message;
+  toast.style.position="fixed";
+  toast.style.bottom="90px";
+  toast.style.left="50%";
+  toast.style.transform="translateX(-50%)";
+  toast.style.background="linear-gradient(90deg,#0066ff,#ff003c)";
+  toast.style.padding="12px 20px";
+  toast.style.borderRadius="30px";
+  toast.style.fontSize="13px";
+  toast.style.zIndex="9999";
+  toast.style.boxShadow="0 0 15px rgba(0,0,0,0.5)";
+  document.body.appendChild(toast);
+  setTimeout(()=>{ toast.remove(); },2000);
 }
 </script>
 
